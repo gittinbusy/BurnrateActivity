@@ -8,7 +8,9 @@ everything else.
 
 ![Burnrate in the menu bar](screenshots/burnrate-hero.png)
 
-![The hover panel — limits, burn rate, and a 12-week heatmap](screenshots/burnrate-expanded.png)
+![Burnrate on the desktop — the menu bar hairline, the hover panel with limits, burn rate and heatmap, and the menu](screenshots/burnrate-overview.png)
+
+![The hover panel up close — session and weekly limits, tokens per hour, a 12-week activity heatmap, and extra-usage spend](screenshots/burnrate-expanded.png)
 
 ## What it does
 
