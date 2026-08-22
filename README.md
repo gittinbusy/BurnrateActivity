@@ -34,7 +34,7 @@ rate come from local files alone.
 **$29 USD — one-time.** Lifetime updates, use it on up to 3 of your Macs.
 7-day free trial, no account needed.
 
-**[Buy Burnrate →](https://jacobbower.lemonsqueezy.com/checkout/buy/f8c690f8-f0f1-48c9-8f4b-d425ce643af5)**
+**[Buy Burnrate →](https://burnrate-site.vercel.app/)**
 
 Requires macOS 14 or later and [Claude Code](https://claude.com/claude-code).
 Not affiliated with, or endorsed by, Anthropic.
