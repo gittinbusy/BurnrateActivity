@@ -34,7 +34,7 @@ rate come from local files alone.
 **$29 USD — one-time.** Lifetime updates, use it on up to 3 of your Macs.
 7-day free trial, no account needed.
 
-**[Buy Burnrate →](https://burnrate-site.vercel.app/)**
+**[Get Burnrate →](https://ccburnrate.com)**
 
 Requires macOS 14 or later and [Claude Code](https://claude.com/claude-code).
 Not affiliated with, or endorsed by, Anthropic.
@@ -67,6 +67,46 @@ What it's built to guarantee (see [the boundary doc](Sources/BurnrateActivity/RE
 
 The Burnrate app itself (the menu bar widget, the dither rendering, the hover
 panel) is a separate commercial product and is not in this repository.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    subgraph disk["Local disk (user-owned)"]
+        T["Claude Code transcripts<br/>*.jsonl, appended live"]
+        S["State file<br/>cursors + daily totals"]
+    end
+    subgraph lib["BurnrateActivity (this repo, MIT)"]
+        TS["TranscriptScanner.scan<br/>whole lines only, from cursor"]
+        FC["FileCursor<br/>inode + size + offset"]
+        AS["ActivityStore<br/>salted SHA-256 path keys"]
+        DA["DayActivity<br/>messages + tokens per day"]
+    end
+    subgraph app["Burnrate app (closed source)"]
+        UI["Menu bar hairline,<br/>hover panel, 12-week heatmap"]
+        API["Usage % from Anthropic<br/>(credentials stay app-side)"]
+    end
+    T --> TS --> FC
+    TS -- rows --> AS
+    AS <--> S
+    AS --> DA --> UI
+    API --> UI
+```
+
+**Design decisions**
+
+| Decision | Why |
+|---|---|
+| Resume from a `FileCursor` (inode, size, offset) | Transcripts are append-only and large; a refresh reads only new bytes. A replaced or truncated file resets the cursor instead of reading garbage. |
+| Consume whole lines only | The writer is still flushing the tail; a partial JSON line is left for the next scan. |
+| Key cursors by salted SHA-256, never by path | The persisted state can't reveal which projects you work on. |
+| No network, no Keychain, no dependencies | Keeps the library publishable and the credential-handling code on the application side of the boundary ([boundary doc](Sources/BurnrateActivity/README.md)). |
+
+## Running the tests
+
+```sh
+swift test   # 25 tests: incremental rescans, truncation/replacement, persistence, privacy
+```
 
 ## Built with
 
